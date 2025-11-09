@@ -1,0 +1,43 @@
+# Thai Stock Analyzer Configuration
+
+app:
+  name: "Thai Stock Analyzer"
+  version: "1.0.0"
+  environment: "production"
+
+server:
+  stock_api_url: "https://thaistockanalysis.com/api/market-data-analysis"
+  stock_close_api_url: "https://thaistockanalysis.com/api/market-data-close"
+  lottery_url: "https://www.lottosociety.com/index.php?board=4.0"
+  myanmar_morning_url: "https://shwemyanmar2d.us/?q=SELECT * FROM dailyresults ORDER BY date DESC"
+  myanmar_evening_url: "https://shwemyanmar2d.us/live.php"
+
+schedule:
+  # Market trading hours (Myanmar timezone)
+  morning_open: "09:50:00"
+  morning_close: "12:10:00"
+  afternoon_open: "14:00:00"
+  afternoon_close: "16:20:00"
+  timezone: "Asia/Yangon"
+  # Anti-ban protection
+  random_delay_seconds: 120  # Add 0-120 seconds random delay before each job
+
+scraper:
+  retry_attempts: 3
+  retry_delay_seconds: 2
+  timeout_seconds: 30
+  # Rotate between multiple User-Agent strings to avoid detection
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  request_delay_min_seconds: 3  # Minimum delay between requests
+  request_delay_max_seconds: 8  # Maximum delay between requests
+
+logging:
+  level: "info" # debug, info, warn, error
+  format: "console" # json, console
+  output: "stdout" # stdout, file
+  file_path: "logs/app.log"
